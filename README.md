@@ -57,6 +57,25 @@
 
 ---
 
+## Menjalankan evaluasi Tahap 2
+
+1. Buka [notebook evaluasi](notebooks/02_eval_coco_p04.ipynb) di Google Colab. Untuk salinan lokal, pilih **File → Upload notebook** dan unggah file tersebut.
+2. Pilih **Runtime → Change runtime type → GPU**, lalu **Runtime → Run all**. Jika notebook meminta modul yang belum tersedia di GitHub, unggah `src/consensus_prompt.py` dari salinan proyek.
+3. Untuk uji satu objek, set `MAX_OBJECTS = 1` sebelum menjalankan notebook. Untuk hasil Tahap 2, gunakan `MAX_OBJECTS = None` agar semua 100 objek validasi dievaluasi. Pengaturan awal menjalankan `1pt` dan `consensus_2pt`. Tambahkan `bestmask_2pt` ke `ACTIVE_MODES` untuk mencoba pembanding ablasi.
+
+Unduh `results_val.csv`, `summary_val.csv`, dan `run_metadata.json` dari folder `results/validation_…` di Colab. Notebook menyimpan panel PNG untuk objek validasi yang benar-benar menggunakan `p2`, jika ada. Folder `results/smoke_…` memuat hasil uji dengan subset kecil. Set uji disimpan untuk Tahap 3.
+
+### Metode pemilihan titik kedua (§2.2)
+
+SAM 2 menghasilkan beberapa kandidat mask dari satu titik positif `p1` yang sudah tercatat di split COCO. Baseline memakai kandidat dengan skor tertinggi (`M1`). Jika IoU `M1` dan kandidat kedua `M2` di bawah 0,6, metode usulan mengerosi irisan keduanya dengan kernel 3 × 3. Dari piksel yang tersisa dipilih `p2` dengan jarak Euclidean terbesar dari `p1`. SAM 2 kemudian dijalankan kembali dengan kedua titik positif dan mask dengan skor tertinggi dipakai sebagai keluaran. Jika tidak tersedia titik kedua yang berbeda atau ambang tidak terpicu, keluaran tetap `M1`. Mode ablasi mengikuti prosedur yang sama dengan memilih kandidat `p2` dari `M1` yang sudah dierosi.
+
+### Pengaturan eksperimen (§2.5)
+
+Notebook memakai SAM 2 Hiera Tiny dan commit upstream `2b90b9f5ceec907a1c18123530e92e794ad901a4`, konfigurasi `configs/sam2/sam2_hiera_t.yaml`, serta checkpoint `sam2_hiera_tiny.pt`. Inferensi berjalan dalam FP32 dengan autocast, TF32, dan post-processing opsional dinonaktifkan. Embedding citra dihitung sekali per gambar. Jenis GPU aktual dan versi Python serta pustaka dicatat di `run_metadata.json` setelah evaluasi. Gunakan nilai dalam file tersebut untuk pengaturan yang dilaporkan di paper.
+
+---
+
+
 ## Tautan Penting Tim & Paket P04
 
 - **Google Docs Naskah Paper Tim (IEEE 2-Kolom)**: [Proyek Akhir Deep Learning (Kelas A) - P04 SAM 2](https://docs.google.com/document/d/1yhD0Zz_ED-kEKbYtkoU5JcAHJr4lLNlThJ2I3ObtyGk/edit?usp=drivesdk) — https://docs.google.com/document/d/1yhD0Zz_ED-kEKbYtkoU5JcAHJr4lLNlThJ2I3ObtyGk/edit?usp=drivesdk
