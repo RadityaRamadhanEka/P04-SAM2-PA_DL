@@ -15,10 +15,10 @@ Implementasi dan evaluasi metode *Consensus-Guided 2nd Point* pada **SAM 2 (`sam
 
 Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik dari mask acuan menggunakan *Euclidean distance transform*):
 
-1. Jalankan `SAM2ImagePredictor` dengan `multimask_output=True` pada `p1`, ambil dua kandidat mask skor tertinggi (`M1`, `M2`).
-2. Hitung `IoU(M1, M2)`. Jika `>= 0.6`, gunakan `M1` (1 titik).
-3. Jika `< 0.6`, ambil irisan `M1 ∩ M2`, lakukan erosi morfologi kernel `3 x 3`, lalu pilih piksel dengan jarak Euclidean terjauh dari `p1` sebagai titik positif kedua `p2` dan jalankan ulang `predict` dengan `[p1, p2]`. Jika hasil erosi kosong, pertahankan `M1`.
-4. Mode ablasi (`bestmask_2pt`) mengikuti aturan yang sama tetapi memilih `p2` hanya dari `M1` yang dierosi tanpa irisan `M2`.
+1. Jalankan `SAM2ImagePredictor` dengan `multimask_output=True` pada `p1`, lalu simpan dua kandidat mask skor tertinggi (`M1`, `M2`), skor prediksinya (`score_m1`, `score_m2`), serta kesepakatan antarmask `IoU(M1, M2)`.
+2. Jika `IoU(M1, M2) >= 0.6`, gunakan `M1` (`1` titik, `1` panggilan *mask decoder*).
+3. Jika `IoU(M1, M2) < 0.6`, ambil irisan `M1 ∩ M2`, lakukan erosi morfologi kernel `3 x 3`, lalu pilih piksel dengan jarak Euclidean terjauh dari `p1` sebagai titik positif kedua `p2` dan jalankan ulang `predict` dengan `[p1, p2]` (`2` titik, `2` panggilan *mask decoder*). Jika hasil erosi kosong (`fallback_empty=True`), pertahankan `M1` tanpa panggilan model kedua.
+4. Aturan pemilihan `p2` dari irisan tererosi `M1 ∩ M2` setelah uji `IoU(M1, M2)` merupakan rancangan usulan tim (`consensus_2pt`), yang dibandingkan secara adil terhadap baseline 1 titik (`1pt`) dan pembanding ablasi `p2` dari `M1` saja (`bestmask_2pt`).
 
 ## Struktur Repositori
 
@@ -51,9 +51,10 @@ Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik 
 1. Buka [notebooks/02_eval_coco_p04.ipynb](notebooks/02_eval_coco_p04.ipynb) di Google Colab (atau pilih **File → Open notebook → GitHub** lalu masukkan URL repositori ini).
 2. Pilih **Runtime → Change runtime type → T4 GPU**.
 3. Atur parameter pada sel pertama sesuai kebutuhan:
-   - `ACTIVE_MODES = ("1pt", "consensus_2pt")` (tambahkan `"bestmask_2pt"` untuk uji ablasi)
+   - `ACTIVE_MODES = ("1pt", "bestmask_2pt", "consensus_2pt")`
    - `MAX_OBJECTS = None` untuk seluruh 100 objek validasi (atau `1` untuk uji cepat)
    - `IOU_THRESHOLD = 0.6`
+   - `EROSION_KERNEL_SIZE = 3`
 4. Jalankan **Runtime → Run all**. Notebook akan mengunduh anotasi dan citra COCO `val2017`, checkpoint `sam2_hiera_tiny.pt`, dan menyimpan hasilnya ke `results/validation_<timestamp>/`.
 
 ### 2. Regenerasi Split COCO Secara Lokal (Opsional)
@@ -72,12 +73,18 @@ python src/dataset_coco.py \
 - **Model**: `facebookresearch/sam2` (commit `2b90b9f5ceec907a1c18123530e92e794ad901a4`), konfigurasi `configs/sam2/sam2_hiera_t.yaml`, checkpoint `sam2_hiera_tiny.pt`
 - **Perangkat & Presisi**: Google Colab Tesla T4, FP32 (`torch.autocast` dan TF32 dinonaktifkan, `apply_postprocessing=False`), `set_image()` dijalankan sekali per citra
 
-Ringkasan pada 100 objek validasi (`results/validation/summary_val.csv`):
+Ringkasan pada 100 objek validasi dari eksekusi awal 2 mode (`1pt` & `consensus_2pt`) di `results/validation/summary_val.csv`:
 
-| Mode | Terpicu (`IoU < 0.6`) | mIoU Keseluruhan | mIoU Terpicu | Rata-rata Titik | ΔIoU vs Baseline |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `1pt` (Baseline) | 48 (0 `p2`) | 0.6407 | 0.5166 | 1.00 | 0.0000 |
-| `consensus_2pt` | 48 (48 `p2`) | 0.6498 | 0.5357 | 1.48 | +0.0092 |
+| Mode | Terpicu (`IoU < 0.6`) | Fallback Kosong | mIoU Keseluruhan | mIoU Terpicu | Rata-rata Titik | Panggilan Model | ΔIoU vs Baseline |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1pt` (Baseline) | 48 (0 `p2`) | 0 | 0.6407 | 0.5166 | 1.00 | 1.00 | 0.0000 |
+| `consensus_2pt` | 48 (48 `p2`) | 0 | 0.6498 | 0.5357 | 1.48 | 1.48 | +0.0092 |
+
+Catatan hasil validasi awal (`results/validation/results_val.csv`):
+- Dari 48 objek yang terpicu (`IoU(M1, M2) < 0.6`), **25 objek membaik** dan **23 objek memburuk** (`0` *fallback* kosong).
+- Contoh berhasil terbaik: `ann_id 439559` (`p1=(145, 252)`, `p2=(227, 264)`), IoU acuan meningkat dari `0.2756` menjadi `0.9074` (`+0.6318`).
+- Contoh gagal terbesar: `ann_id 1084993` (`p1=(337, 277)`, `p2=(358, 306)`), IoU acuan turun dari `0.9177` menjadi `0.5104` (`-0.4073`).
+- Folder `results/validation/` yang tersimpan saat ini berasal dari run awal 2 mode (`1pt` & `consensus_2pt`); menjalankan ulang `notebooks/02_eval_coco_p04.ipynb` di Colab T4 akan memperbarui `results/validation/` dengan mode ablasi `bestmask_2pt`, skor `M1`/`M2` (`score_m1`, `score_m2`), ringkasan latensi setelah *CUDA warmup*, serta panel visual kasus membaik dan kasus gagal.
 
 ## Progres Tim
 
@@ -88,5 +95,5 @@ Ringkasan pada 100 objek validasi (`results/validation/summary_val.csv`):
 ## Referensi
 
 - Ravi, N. et al. *SAM 2: Segment Anything in Images and Videos* (ICLR 2025) — [facebookresearch/sam2](https://github.com/facebookresearch/sam2)
-- Lin, T.-Y. et al. *Microsoft COCO: Common Objects in Context* (ECCV 2014)
-- Chowdhury, P., Prabhushankar, M., & AlRegib, G. *BALD-SAM: Disagreement-based Active Prompting in Interactive Segmentation* — [arXiv:2603.10828](https://arxiv.org/abs/2603.10828)
+- Lin, T.-Y. et al. *Microsoft COCO: Common Objects in Context* (ECCV 2014) — sumber dataset dan anotasi objek
+- Chowdhury, P., Prabhushankar, M., & AlRegib, G. *BALD-SAM: Disagreement-based Active Prompting in Interactive Segmentation* ([arXiv:2603.10828](https://arxiv.org/abs/2603.10828), 2026) — rujukan pemilihan prompt berbasis ketidakpastian; pemilihan titik kedua dari irisan mask `M1 ∩ M2` setelah uji `IoU(M1, M2)` adalah aturan yang dirancang dan diuji oleh tim
