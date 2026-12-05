@@ -18,7 +18,7 @@ Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik 
 1. Jalankan `SAM2ImagePredictor` dengan `multimask_output=True` pada `p1`, lalu simpan dua kandidat mask skor tertinggi (`M1`, `M2`), skor prediksinya (`score_m1`, `score_m2`), serta kesepakatan antarmask `IoU(M1, M2)`.
 2. Jika `IoU(M1, M2) >= 0.6`, gunakan `M1` (`1` titik, `1` panggilan *mask decoder*).
 3. Jika `IoU(M1, M2) < 0.6`, ambil irisan `M1 ∩ M2`, lakukan erosi morfologi kernel `3 x 3`, lalu pilih piksel dengan jarak Euclidean terjauh dari `p1` sebagai titik positif kedua `p2` dan jalankan ulang `predict` dengan `[p1, p2]` (`2` titik, `2` panggilan *mask decoder*). Jika hasil erosi kosong (`fallback_empty=True`), pertahankan `M1` tanpa panggilan model kedua.
-4. Aturan pemilihan `p2` dari irisan tererosi `M1 ∩ M2` setelah uji `IoU(M1, M2)` merupakan rancangan usulan tim (`consensus_2pt`), yang dibandingkan secara adil terhadap baseline 1 titik (`1pt`) dan pembanding ablasi `p2` dari `M1` saja (`bestmask_2pt`).
+4. Aturan pemilihan `p2` dari irisan tererosi `M1 ∩ M2` setelah uji `IoU(M1, M2)` merupakan rancangan usulan tim (`consensus_2pt`), yang dibandingkan pada kondisi dan titik awal yang sama terhadap baseline 1 titik (`1pt`) dan pembanding ablasi `p2` dari `M1` saja (`bestmask_2pt`).
 
 ## Struktur Repositori
 
@@ -96,5 +96,5 @@ Catatan hasil validasi (`results/validation/results_val.csv`):
 ## Referensi
 
 - Ravi, N. et al. *SAM 2: Segment Anything in Images and Videos* (ICLR 2025) — [facebookresearch/sam2](https://github.com/facebookresearch/sam2)
-- Lin, T.-Y. et al. *Microsoft COCO: Common Objects in Context* (ECCV 2014) — sumber dataset dan anotasi objek
-- Chowdhury, P., Prabhushankar, M., & AlRegib, G. *BALD-SAM: Disagreement-based Active Prompting in Interactive Segmentation* ([arXiv:2603.10828](https://arxiv.org/abs/2603.10828), 2026) — rujukan pemilihan prompt berbasis ketidakpastian; pemilihan titik kedua dari irisan mask `M1 ∩ M2` setelah uji `IoU(M1, M2)` adalah aturan yang dirancang dan diuji oleh tim
+- Lin, T.-Y. et al. *Microsoft COCO: Common Objects in Context* (ECCV 2014)
+- Chowdhury, P., Prabhushankar, M., & AlRegib, G. *BALD-SAM: Disagreement-based Active Prompting in Interactive Segmentation* ([arXiv:2603.10828](https://arxiv.org/abs/2603.10828), 2026)
