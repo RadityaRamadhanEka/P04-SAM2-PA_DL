@@ -1,3 +1,4 @@
-mode,n_objects,n_triggered,trigger_rate,n_using_p2,miou,miou_triggered,mean_points,mean_delta_iou_vs_baseline
-1pt,100,48,0.48,0,0.6406556637960066,0.5166281040927345,1.0,0.0
-consensus_2pt,100,48,0.48,48,0.6498140480245381,0.5357080712355083,1.48,0.00915838422853141
+mode,cara_memilih_titik,n_objects,n_triggered,trigger_rate,n_using_p2,n_fallback_empty,n_improved,n_worsened,miou,miou_triggered,mean_points,mean_model_calls,mean_delta_iou_vs_baseline,mean_prompt_ms,mean_total_ms
+1pt,Titik awal saja,100,48,0.48,0,0,0,0,0.6406556637960066,0.5166281040927345,1.0,1.0,0.0,10.917344070005015,73.58363673000383
+bestmask_2pt,Titik kedua dari M1,100,48,0.48,48,0,27,21,0.6494319012544654,0.5349119321311899,1.48,1.48,0.008776237458458593,17.056333110007813,79.72262577000663
+consensus_2pt,Titik kedua dari irisan mask,100,48,0.48,48,0,25,23,0.6498140480245381,0.5357080712355083,1.48,1.48,0.00915838422853141,17.231556130006425,79.89784879000526

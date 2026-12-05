@@ -3,13 +3,16 @@
   "n_objects": 100,
   "n_images": 39,
   "iou_threshold": 0.6,
+  "erosion_kernel_size": 3,
+  "cuda_warmup": true,
   "modes": [
     "1pt",
+    "bestmask_2pt",
     "consensus_2pt"
   ],
   "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
-  "project_commit": "f46526e2fa914a6c41d9595efa6f035a14f68186",
-  "prompt_module_sha256": "70b0cc5754b594ece4b0173e07b5ea645b4b224d93d36490a7776c70c83d396e",
+  "project_commit": "4fa7e149da4e92d2a419f4625c7809106f011f8d",
+  "prompt_module_sha256": "30f2816910ba93361eb42a496266283214fd88dc175dc60b8d148a79721ed41f",
   "samples_sha256": "c56dd492c9e31aa80b0ba0e21b930294590b808d5c35b9d867ea24e76519f3b2",
   "config": "configs/sam2/sam2_hiera_t.yaml",
   "checkpoint": "sam2_hiera_tiny.pt",
