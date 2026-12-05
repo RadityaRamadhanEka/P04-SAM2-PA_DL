@@ -1,0 +1,3 @@
+mode,n_objects,n_triggered,trigger_rate,n_using_p2,miou,miou_triggered,mean_points,mean_delta_iou_vs_baseline
+1pt,100,48,0.48,0,0.6406556637960066,0.5166281040927345,1.0,0.0
+consensus_2pt,100,48,0.48,48,0.6498140480245381,0.5357080712355083,1.48,0.00915838422853141

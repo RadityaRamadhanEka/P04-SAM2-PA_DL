@@ -1,0 +1,29 @@
+{
+  "split": "validation",
+  "n_objects": 100,
+  "n_images": 39,
+  "iou_threshold": 0.6,
+  "modes": [
+    "1pt",
+    "consensus_2pt"
+  ],
+  "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "project_commit": "f46526e2fa914a6c41d9595efa6f035a14f68186",
+  "prompt_module_sha256": "70b0cc5754b594ece4b0173e07b5ea645b4b224d93d36490a7776c70c83d396e",
+  "samples_sha256": "c56dd492c9e31aa80b0ba0e21b930294590b808d5c35b9d867ea24e76519f3b2",
+  "config": "configs/sam2/sam2_hiera_t.yaml",
+  "checkpoint": "sam2_hiera_tiny.pt",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "libraries": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "opencv-python": "5.1.0.95",
+    "pycocotools": "2.0.11",
+    "numpy": "2.4.6"
+  },
+  "precision": "FP32 (autocast and TF32 disabled)",
+  "sam2_optional_postprocessing": false
+}
