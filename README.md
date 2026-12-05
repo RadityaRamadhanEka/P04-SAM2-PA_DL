@@ -38,7 +38,8 @@ Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik 
 │       ├── results_val.csv               # Log metrik & latensi per objek (100 baris)
 │       ├── summary_val.csv               # Rekap mIoU & rata-rata titik
 │       ├── run_metadata.json             # Commit, GPU, versi library, dan SHA-256
-│       └── panel_val_439559.png          # Contoh visualisasi peningkatan IoU pada validasi
+│       ├── panel_val_best_439559.png     # Contoh visualisasi kasus membaik pada validasi
+│       └── panel_val_worst_1084993.png   # Contoh visualisasi kasus gagal pada validasi
 └── src/
     ├── dataset_coco.py                   # Generator split deterministik COCO val2017
     └── consensus_prompt.py               # Implementasi modular 1pt, bestmask_2pt, consensus_2pt
@@ -71,20 +72,20 @@ python src/dataset_coco.py \
 ## Pengaturan Eksperimen & Hasil Validasi Awal
 
 - **Model**: `facebookresearch/sam2` (commit `2b90b9f5ceec907a1c18123530e92e794ad901a4`), konfigurasi `configs/sam2/sam2_hiera_t.yaml`, checkpoint `sam2_hiera_tiny.pt`
-- **Perangkat & Presisi**: Google Colab Tesla T4, FP32 (`torch.autocast` dan TF32 dinonaktifkan, `apply_postprocessing=False`), `set_image()` dijalankan sekali per citra
+- **Perangkat & Presisi**: Google Colab Tesla T4, FP32 (`torch.autocast` dan TF32 dinonaktifkan, `apply_postprocessing=False`, *CUDA warmup* aktif), `set_image()` dijalankan sekali per citra
 
-Ringkasan pada 100 objek validasi dari eksekusi awal 2 mode (`1pt` & `consensus_2pt`) di `results/validation/summary_val.csv`:
+Ringkasan pada 100 objek validasi (`results/validation/summary_val.csv`):
 
-| Mode | Terpicu (`IoU < 0.6`) | Fallback Kosong | mIoU Keseluruhan | mIoU Terpicu | Rata-rata Titik | Panggilan Model | ΔIoU vs Baseline |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1pt` (Baseline) | 48 (0 `p2`) | 0 | 0.6407 | 0.5166 | 1.00 | 1.00 | 0.0000 |
-| `consensus_2pt` | 48 (48 `p2`) | 0 | 0.6498 | 0.5357 | 1.48 | 1.48 | +0.0092 |
+| Mode / Cara Memilih Titik | Terpicu (`IoU < 0.6`) | Fallback Kosong | Membaik / Memburuk | mIoU Keseluruhan | mIoU Terpicu | Rata-rata Titik | Panggilan Model | Waktu Prompt / Objek | Total Waktu / Objek | ΔIoU vs Baseline |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1pt` · Titik awal saja | 48 (0 `p2`) | 0 | - | 0.6407 | 0.5166 | 1.00 | 1.00 | 10.92 ms | 73.58 ms | 0.0000 |
+| `bestmask_2pt` · Titik kedua dari `M1` | 48 (48 `p2`) | 0 | 27 / 21 | 0.6494 | 0.5349 | 1.48 | 1.48 | 17.06 ms | 79.72 ms | +0.0088 |
+| `consensus_2pt` · Titik kedua dari irisan mask | 48 (48 `p2`) | 0 | 25 / 23 | 0.6498 | 0.5357 | 1.48 | 1.48 | 17.23 ms | 79.90 ms | +0.0092 |
 
-Catatan hasil validasi awal (`results/validation/results_val.csv`):
-- Dari 48 objek yang terpicu (`IoU(M1, M2) < 0.6`), **25 objek membaik** dan **23 objek memburuk** (`0` *fallback* kosong).
-- Contoh berhasil terbaik: `ann_id 439559` (`p1=(145, 252)`, `p2=(227, 264)`), IoU acuan meningkat dari `0.2756` menjadi `0.9074` (`+0.6318`).
-- Contoh gagal terbesar: `ann_id 1084993` (`p1=(337, 277)`, `p2=(358, 306)`), IoU acuan turun dari `0.9177` menjadi `0.5104` (`-0.4073`).
-- Folder `results/validation/` yang tersimpan saat ini berasal dari run awal 2 mode (`1pt` & `consensus_2pt`); menjalankan ulang `notebooks/02_eval_coco_p04.ipynb` di Colab T4 akan memperbarui `results/validation/` dengan mode ablasi `bestmask_2pt`, skor `M1`/`M2` (`score_m1`, `score_m2`), ringkasan latensi setelah *CUDA warmup*, serta panel visual kasus membaik dan kasus gagal.
+Catatan hasil validasi (`results/validation/results_val.csv`):
+- Total waktu per objek mencakup `embedding_ms_share` (~62,67 ms/objek karena *image embedding* dihitung 1× per citra) ditambah waktu *mask decoder*.
+- Contoh kasus membaik terbaik (`results/validation/panel_val_best_439559.png`): `ann_id 439559` (`person`, `p1=(145, 252)`, `score_M1=0.5164`, `score_M2=0.4532`, `IoU(M1, M2)=0.5175`), IoU acuan meningkat dari `0.2756` (`1pt`) dan `0.2855` (`bestmask_2pt`, `p2=(161, 125)`) menjadi `0.9074` (`consensus_2pt`, `p2=(227, 264)`, ΔIoU `+0.6318`).
+- Contoh kasus gagal terbesar (`results/validation/panel_val_worst_1084993.png`): `ann_id 1084993` (`cake`, `p1=(337, 277)`, `score_M1=0.6243`, `score_M2=0.6005`, `IoU(M1, M2)=0.5151`), `M1` awal sudah tepat (`0.9177`), namun penambahan `p2=(358, 306)` menurunkan IoU menjadi `0.5104` (ΔIoU `-0.4073`; `bestmask_2pt` menjadi `0.5079` dengan `p2=(359, 306)`).
 
 ## Progres Tim
 
