@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -25,6 +26,69 @@ def compute_interior_point(gt_mask: np.ndarray) -> tuple[int, int]:
         ys, xs = np.nonzero(gt_mask)
         y, x = int(ys[0]), int(xs[0])
     return int(x), int(y)
+
+
+def _ray_march_inside(
+    gt_mask: np.ndarray,
+    center: tuple[int, int],
+    angle: float,
+) -> list[tuple[int, int]]:
+    """Trace integer pixel coordinates from center along angle while staying inside gt_mask."""
+    height, width = gt_mask.shape
+    cx, cy = int(center[0]), int(center[1])
+    dx = math.cos(angle)
+    dy = math.sin(angle)
+    ray: list[tuple[int, int]] = [(cx, cy)]
+    max_steps = height + width
+    for radius in range(1, max_steps + 1):
+        x = int(round(cx + radius * dx))
+        y = int(round(cy + radius * dy))
+        if (x, y) == ray[-1]:
+            continue
+        if not (0 <= x < width and 0 <= y < height and bool(gt_mask[y, x])):
+            break
+        ray.append((x, y))
+    return ray
+
+
+def compute_offcenter_point(
+    gt_mask: np.ndarray,
+    center: tuple[int, int] | None = None,
+    shift_ratio: float = 0.5,
+    seed: int = 42,
+    sample_id: int = 0,
+) -> tuple[int, int]:
+    """Return a deterministic off-center interior point shifted toward the mask boundary."""
+    if gt_mask.ndim != 2 or not gt_mask.any():
+        raise ValueError("gt_mask must be a non-empty 2D boolean mask.")
+    if not 0.0 <= shift_ratio <= 1.0:
+        raise ValueError("shift_ratio must be between 0 and 1.")
+
+    cx, cy = compute_interior_point(gt_mask) if center is None else (int(center[0]), int(center[1]))
+    if not (0 <= cy < gt_mask.shape[0] and 0 <= cx < gt_mask.shape[1] and bool(gt_mask[cy, cx])):
+        raise ValueError(f"Center point ({cx}, {cy}) is outside gt_mask.")
+    if shift_ratio == 0.0:
+        return cx, cy
+
+    base_angle = random.Random((int(seed) * 1_000_003) ^ int(sample_id)).uniform(0.0, 2.0 * math.pi)
+    best_ray: list[tuple[int, int]] = [(cx, cy)]
+    for k in range(8):
+        candidate = _ray_march_inside(gt_mask, (cx, cy), base_angle + k * (math.pi / 4.0))
+        if len(candidate) > len(best_ray):
+            best_ray = candidate
+        if len(candidate) >= 3:
+            best_ray = candidate
+            break
+
+    max_step = len(best_ray) - 1
+    if max_step <= 0:
+        return cx, cy
+    if max_step == 1:
+        return best_ray[1]
+
+    step = int(round(shift_ratio * max_step))
+    step = max(1, min(max_step - 1, step))
+    return best_ray[step]
 
 
 def _collect_samples(
@@ -172,6 +236,66 @@ def generate_splits(
     return metadata
 
 
+def generate_offcenter_samples(
+    annotations_path: Path,
+    samples_path: Path,
+    out_path: Path,
+    shift_ratio: float = 0.5,
+    seed: int = 42,
+) -> dict:
+    """Create an off-center p1 variant from an existing split JSON without modifying the original."""
+    if not 0.0 <= shift_ratio <= 1.0:
+        raise ValueError("shift_ratio must be between 0 and 1.")
+    samples = json.loads(samples_path.read_text(encoding="utf-8"))
+    if not samples:
+        raise ValueError(f"Samples file is empty: {samples_path}")
+
+    coco = COCO(str(annotations_path))
+    shifted_samples: list[dict] = []
+    shifts: list[float] = []
+    for sample in samples:
+        ann_id = int(sample["ann_id"])
+        ann = coco.anns[ann_id]
+        if int(ann["image_id"]) != int(sample["image_id"]):
+            raise AssertionError(f"Mismatched image_id for ann_id={ann_id}.")
+        gt_mask = coco.annToMask(ann).astype(bool)
+        center = (int(sample["p1_x"]), int(sample["p1_y"]))
+        off_x, off_y = compute_offcenter_point(
+            gt_mask=gt_mask,
+            center=center,
+            shift_ratio=shift_ratio,
+            seed=seed,
+            sample_id=ann_id,
+        )
+        if not (0 <= off_x < gt_mask.shape[1] and 0 <= off_y < gt_mask.shape[0] and gt_mask[off_y, off_x]):
+            raise AssertionError(f"Off-center p1=({off_x}, {off_y}) outside ground truth for ann_id={ann_id}.")
+        shift_px = math.hypot(off_x - center[0], off_y - center[1])
+        shifts.append(shift_px)
+
+        updated = dict(sample)
+        updated["p1_x"] = off_x
+        updated["p1_y"] = off_y
+        updated["p1_center_x"] = center[0]
+        updated["p1_center_y"] = center[1]
+        updated["p1_shift_px"] = round(shift_px, 3)
+        updated["p1_shift_ratio"] = shift_ratio
+        shifted_samples.append(updated)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(shifted_samples, indent=2) + "\n", encoding="utf-8")
+
+    return {
+        "source_samples": samples_path.name,
+        "output_samples": out_path.name,
+        "num_objects": len(shifted_samples),
+        "shift_ratio": shift_ratio,
+        "seed": seed,
+        "mean_shift_px": round(sum(shifts) / len(shifts), 3),
+        "min_shift_px": round(min(shifts), 3),
+        "max_shift_px": round(max(shifts), 3),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generate deterministic COCO val2017 splits and p1 points for P04 SAM 2."
@@ -183,17 +307,46 @@ def main() -> None:
     parser.add_argument("--min-area", type=float, default=1024.0, help="Minimum COCO annotation area")
     parser.add_argument("--max-per-image", type=int, default=3, help="Max objects sampled per image")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for image-level shuffle")
+    parser.add_argument(
+        "--samples-in",
+        type=Path,
+        default=None,
+        help="Optional existing split JSON to derive an off-center p1 variant from",
+    )
+    parser.add_argument(
+        "--offcenter-out",
+        type=Path,
+        default=None,
+        help="Output path for the off-center p1 split JSON (used with --samples-in)",
+    )
+    parser.add_argument(
+        "--shift-ratio",
+        type=float,
+        default=0.5,
+        help="Fractional radial shift from center toward boundary for off-center p1",
+    )
     args = parser.parse_args()
 
-    metadata = generate_splits(
-        annotations_path=args.annotations,
-        out_dir=args.out_dir,
-        n_val=args.n_val,
-        n_test=args.n_test,
-        min_area=args.min_area,
-        max_per_image=args.max_per_image,
-        seed=args.seed,
-    )
+    if args.samples_in is not None:
+        if args.offcenter_out is None:
+            raise ValueError("--offcenter-out is required when --samples-in is set.")
+        metadata = generate_offcenter_samples(
+            annotations_path=args.annotations,
+            samples_path=args.samples_in,
+            out_path=args.offcenter_out,
+            shift_ratio=args.shift_ratio,
+            seed=args.seed,
+        )
+    else:
+        metadata = generate_splits(
+            annotations_path=args.annotations,
+            out_dir=args.out_dir,
+            n_val=args.n_val,
+            n_test=args.n_test,
+            min_area=args.min_area,
+            max_per_image=args.max_per_image,
+            seed=args.seed,
+        )
     print(json.dumps(metadata, indent=2))
 
 
