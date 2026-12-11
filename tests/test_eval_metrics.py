@@ -7,10 +7,13 @@ import unittest
 from pathlib import Path
 
 from src.eval_metrics import (
+    PolicyConfig,
     audit_trigger_grid,
     bootstrap_by_image,
     evaluate_trigger_rule,
     load_results_rows,
+    should_keep_m1,
+    should_trigger_refinement,
     summarize_results,
 )
 
@@ -190,6 +193,43 @@ class TestEvalMetrics(unittest.TestCase):
 
         boot = bootstrap_by_image(rows, n_boot=300, seed=42)
         self.assertTrue(len(boot) > 0)
+
+    def test_policy_decisions_and_decision3_audit(self) -> None:
+        policy = PolicyConfig(
+            iou_threshold=0.6,
+            score_diff_threshold=0.25,
+            min_iou_with_m1=0.65,
+            min_score_gain=0.05,
+        )
+        self.assertTrue(should_trigger_refinement(0.45, 0.55, 0.45, policy))
+        self.assertFalse(should_trigger_refinement(0.45, 0.80, 0.40, policy))
+        self.assertTrue(should_trigger_refinement(0.85, 0.90, 0.88, policy, force_trigger=True))
+
+        # Cake-like: mask diverges (0.50 < 0.65) with score gain 0.01 < 0.05 -> keep M1.
+        self.assertTrue(should_keep_m1(0.50, 0.62, 0.63, policy))
+        # Person-like: mask diverges (0.30 < 0.65) with score gain 0.20 >= 0.05 -> accept new mask.
+        self.assertFalse(should_keep_m1(0.30, 0.51, 0.71, policy))
+
+        cake_row = _make_row("img1", "cake", 0.92, 0.50, 0.51, iou_m1_m2=0.51, score_m1=0.62, score_m2=0.60)
+        cake_row["score_2pt_proposed"] = "0.58"
+        cake_row["iou_m1_2pt_proposed"] = "0.52"
+        person_row = _make_row("img2", "person", 0.28, 0.29, 0.91, iou_m1_m2=0.52, score_m1=0.52, score_m2=0.45)
+        person_row["score_2pt_proposed"] = "0.78"
+        person_row["iou_m1_2pt_proposed"] = "0.31"
+
+        audited = evaluate_trigger_rule(
+            [cake_row, person_row],
+            iou_max=0.6,
+            score_diff_max=0.25,
+            min_iou_with_m1=0.65,
+            min_score_gain=0.05,
+        )
+        self.assertEqual(audited["n_triggered"], 2)
+        self.assertEqual(audited["n_kept_m1"], 1)
+        self.assertEqual(audited["n_drop_ge_010"], 0)
+        self.assertEqual(audited["n_gain_ge_010"], 1)
+        self.assertAlmostEqual(audited["miou"], (0.92 + 0.91) / 2.0)
+        self.assertAlmostEqual(audited["mean_decoder_calls"], 2.0)
 
 
 if __name__ == "__main__":

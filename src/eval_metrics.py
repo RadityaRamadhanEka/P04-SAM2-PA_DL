@@ -17,9 +17,76 @@ DEFAULT_MODE_LABELS: dict[str, str] = {
     "1pt": "baseline",
     "bestmask_2pt": "ablation",
     "consensus_2pt": "proposed",
+    "deepest_intersection_2pt": "deepest",
+    "diff_region_2pt": "diff_region",
 }
 DROP_THRESHOLD: float = 0.10
 EPS: float = 1e-12
+
+
+@dataclass(frozen=True)
+class PolicyConfig:
+    """Shared threshold configuration for the three separated refinement decisions."""
+
+    # Decision 1: trigger second decoder call
+    iou_threshold: float = 0.6
+    score_diff_threshold: float | None = None
+    max_score_m1: float | None = None
+    # Decision 2: evidence guard for positive points on M1 vs M2 difference regions
+    min_diff_score: float = 0.40
+    max_diff_score_gap: float = 0.25
+    min_diff_area: int = 25
+    # Decision 3: retain M1 when 2nd mask diverges without convincing score gain
+    min_iou_with_m1: float | None = None
+    min_score_gain: float | None = None
+
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.iou_threshold <= 1.0:
+            raise ValueError("iou_threshold must be between 0 and 1.")
+        if self.score_diff_threshold is not None and self.score_diff_threshold < 0.0:
+            raise ValueError("score_diff_threshold must be non-negative.")
+        if self.max_score_m1 is not None and not 0.0 <= self.max_score_m1 <= 1.0:
+            raise ValueError("max_score_m1 must be between 0 and 1.")
+        if self.min_diff_area < 1:
+            raise ValueError("min_diff_area must be at least 1.")
+        if self.max_diff_score_gap < 0.0:
+            raise ValueError("max_diff_score_gap must be non-negative.")
+        if self.min_iou_with_m1 is not None and not 0.0 <= self.min_iou_with_m1 <= 1.0:
+            raise ValueError("min_iou_with_m1 must be between 0 and 1.")
+
+
+def should_trigger_refinement(
+    iou_m1_m2: float,
+    score_m1: float,
+    score_m2: float,
+    policy: PolicyConfig,
+    force_trigger: bool = False,
+) -> bool:
+    """Decision 1: decide whether to run a second-point refinement pass."""
+    if force_trigger:
+        return True
+    if iou_m1_m2 >= policy.iou_threshold:
+        return False
+    if policy.score_diff_threshold is not None:
+        if abs(score_m1 - score_m2) >= policy.score_diff_threshold:
+            return False
+    if policy.max_score_m1 is not None and score_m1 >= policy.max_score_m1:
+        return False
+    return True
+
+
+def should_keep_m1(
+    iou_m1_new: float,
+    score_m1: float,
+    score_new: float,
+    policy: PolicyConfig,
+) -> bool:
+    """Decision 3: keep M1 when the refined mask diverges without convincing score gain."""
+    if policy.min_iou_with_m1 is None or policy.min_score_gain is None:
+        return False
+    return (iou_m1_new < policy.min_iou_with_m1) and (
+        (score_new - score_m1) < policy.min_score_gain
+    )
 
 
 @dataclass(frozen=True)
@@ -376,17 +443,28 @@ def evaluate_trigger_rule(
     iou_max: float = 0.6,
     score_diff_max: float | None = None,
     score_m1_max: float | None = None,
+    min_iou_with_m1: float | None = None,
+    min_score_gain: float | None = None,
     candidate_label: str = "proposed",
     baseline_label: str = "baseline",
     drop_threshold: float = DROP_THRESHOLD,
     require_complete_oracle: bool = True,
 ) -> dict[str, Any]:
-    """Evaluate a trigger rule (IoU(M1, M2) and score proximity) against recorded 2pt outcomes."""
+    """Evaluate Decision 1 (trigger) and optional Decision 3 (M1 guard) against recorded 2pt outcomes."""
     if not rows:
         raise ValueError("Cannot evaluate trigger rule on empty rows.")
 
+    policy = PolicyConfig(
+        iou_threshold=iou_max,
+        score_diff_threshold=score_diff_max,
+        max_score_m1=score_m1_max,
+        min_iou_with_m1=min_iou_with_m1,
+        min_score_gain=min_score_gain,
+    )
+
     n_objects = len(rows)
     n_triggered = 0
+    n_kept_m1 = 0
     n_improved = 0
     n_worsened = 0
     n_drop_ge = 0
@@ -401,16 +479,10 @@ def evaluate_trigger_rule(
         iou_m1_m2 = float(row["iou_m1_m2"])
         score_m1 = float(row["score_m1"])
         score_m2 = float(row["score_m2"])
-        score_diff = score_m1 - score_m2
         base_iou = float(row[f"iou_{baseline_label}"])
         base_total_iou += base_iou
 
-        triggers = iou_m1_m2 < iou_max
-        if score_diff_max is not None:
-            triggers = triggers and (score_diff < score_diff_max)
-        if score_m1_max is not None:
-            triggers = triggers and (score_m1 < score_m1_max)
-
+        triggers = should_trigger_refinement(iou_m1_m2, score_m1, score_m2, policy)
         if not triggers:
             total_iou += base_iou
             total_calls += 1
@@ -433,6 +505,17 @@ def evaluate_trigger_rule(
 
         cand_iou = float(row[f"iou_{candidate_label}"])
         has_auto_p2 = bool((row.get(f"p2_x_{candidate_label}") or "").strip()) or (cand_calls >= 2)
+        score_2pt = _parse_float(row.get(f"score_2pt_{candidate_label}"))
+        iou_m1_2pt = _parse_float(row.get(f"iou_m1_2pt_{candidate_label}"))
+        if (
+            has_auto_p2
+            and score_2pt is not None
+            and iou_m1_2pt is not None
+            and should_keep_m1(iou_m1_2pt, score_m1, score_2pt, policy)
+        ):
+            cand_iou = base_iou
+            n_kept_m1 += 1
+
         delta = cand_iou - base_iou
         total_iou += cand_iou
         total_calls += cand_calls
@@ -453,9 +536,12 @@ def evaluate_trigger_rule(
         "iou_max": iou_max,
         "score_diff_max": score_diff_max,
         "score_m1_max": score_m1_max,
+        "min_iou_with_m1": min_iou_with_m1,
+        "min_score_gain": min_score_gain,
         "n_objects": n_objects,
         "n_triggered": n_triggered,
         "trigger_rate": n_triggered / n_objects,
+        "n_kept_m1": n_kept_m1,
         "n_improved": n_improved,
         "n_worsened": n_worsened,
         "n_drop_ge_010": n_drop_ge,
@@ -476,26 +562,40 @@ def audit_trigger_grid(
     iou_thresholds: Sequence[float] = (0.6, 0.55, 0.5),
     score_diff_thresholds: Sequence[float | None] = (None, 0.30, 0.20, 0.15, 0.10),
     score_m1_thresholds: Sequence[float | None] = (None,),
+    min_iou_with_m1_thresholds: Sequence[float | None] = (None,),
+    min_score_gain_thresholds: Sequence[float | None] = (None,),
     candidate_label: str = "proposed",
     baseline_label: str = "baseline",
     require_complete_oracle: bool = True,
 ) -> list[dict[str, Any]]:
-    """Sweep trigger rule thresholds on validation data to compare mIoU, drops, and budget."""
+    """Sweep trigger and M1-retention thresholds on validation data."""
+    guard_pairs: list[tuple[float | None, float | None]] = []
+    for min_iou in min_iou_with_m1_thresholds:
+        for min_gain in min_score_gain_thresholds:
+            if (min_iou is None) != (min_gain is None):
+                continue
+            guard_pairs.append((min_iou, min_gain))
+    if not guard_pairs:
+        guard_pairs = [(None, None)]
+
     audit_rows: list[dict[str, Any]] = []
     for iou_max in iou_thresholds:
         for score_diff_max in score_diff_thresholds:
             for score_m1_max in score_m1_thresholds:
-                audit_rows.append(
-                    evaluate_trigger_rule(
-                        rows=rows,
-                        iou_max=iou_max,
-                        score_diff_max=score_diff_max,
-                        score_m1_max=score_m1_max,
-                        candidate_label=candidate_label,
-                        baseline_label=baseline_label,
-                        require_complete_oracle=require_complete_oracle,
+                for min_iou, min_gain in guard_pairs:
+                    audit_rows.append(
+                        evaluate_trigger_rule(
+                            rows=rows,
+                            iou_max=iou_max,
+                            score_diff_max=score_diff_max,
+                            score_m1_max=score_m1_max,
+                            min_iou_with_m1=min_iou,
+                            min_score_gain=min_gain,
+                            candidate_label=candidate_label,
+                            baseline_label=baseline_label,
+                            require_complete_oracle=require_complete_oracle,
+                        )
                     )
-                )
     return audit_rows
 
 
