@@ -58,7 +58,34 @@ Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik 
    - `EROSION_KERNEL_SIZE = 3`
 4. Jalankan **Runtime → Run all**. Notebook akan mengunduh anotasi dan citra COCO `val2017`, checkpoint `sam2_hiera_tiny.pt`, dan menyimpan hasilnya ke `results/validation_<timestamp>/`.
 
-### 2. Regenerasi Split COCO Secara Lokal (Opsional)
+### 2. Eksperimen Penguatan Tahap 3
+
+Gunakan [notebook Tahap 3](notebooks/03_eval_coco_stage3.ipynb). Untuk menguji sebelum PR digabung, buka notebook dari branch `tahap3-gibran` dan set `REPO_REF = "tahap3-gibran"` di runtime Colab baru. Pilih T4 GPU dan jalankan `MAX_OBJECTS = 1` terlebih dahulu. Untuk hasil penuh, atur kembali `MAX_OBJECTS = None`. Run parsial memakai folder `smoke_…`.
+
+| Eksperimen | Pengaturan | Hasil yang dipakai |
+|---|---|---|
+| Kurva budget COCO | `RUN_STAGE = "budget_test"`, `MODEL_SIZE = "tiny"` | `budget_curve.csv`, `budget_bootstrap_by_image.csv`, metadata, dan log kandidat per objek |
+| Generalisasi ukuran SAM 2 | `RUN_STAGE = "test"`, `MODEL_SIZE = "small"` | `summary_test.csv`, `bootstrap_test_by_image.csv`, metadata, dan hasil per objek |
+| Generalisasi LVIS | `RUN_STAGE = "dataset2"`, `MODEL_SIZE = "tiny"` | `summary_dataset2.csv`, bootstrap, metadata, dan hasil per objek |
+
+Hiera Small memakai checkpoint SAM 2 `sam2_hiera_small.pt` dan config `configs/sam2/sam2_hiera_s.yaml`. Kebijakan beku dan pengaturan ablasi sama dengan uji utama Tiny. LVIS v1 val dipilih secara deterministik dengan seed 42, batas tiga instance per gambar, dan luas mask minimal 1.024 piksel. Subset mengeluarkan seluruh `image_id` dari validasi dan uji COCO tim. LVIS memakai gambar dari koleksi COCO, sehingga eksperimen ini menguji transfer ke anotasi dan subset gambar baru dalam koleksi yang sama.
+
+Kurva budget memakai enam konfigurasi pemicu yang tetap, dengan *evidence guard* wilayah perbedaan dan *guard* mempertahankan `M1` yang dikunci. Guard `M1` berlaku untuk kedua pembanding pada kurva. Notebook merekam satu prediksi kandidat per metode dan objek, lalu menghitung ulang metrik serta panggilan decoder untuk objek yang lolos tiap pemicu. Gunakan `budget_curve.csv` untuk grafik. Ringkasan generik `summary_budget_test.csv` merangkum cache prediksi kandidat. Anggaran yang dibandingkan adalah panggilan aktual per objek, sedangkan waktu replay adalah estimasi dari durasi komponen tercatat. Sweep bersifat deskriptif dan kebijakan resmi Tahap 3 tetap dibekukan.
+
+Untuk memasukkan hasil pembanding BALD-SAM, isi `BALD_RESULTS_CSV` dengan CSV dari implementasi Sulthon yang memiliki kolom `budget_id,image_id,ann_id,p1_x,p1_y,iou,auto_extra_points,decoder_calls`. Setiap `budget_id` harus mencakup objek dan titik awal yang sama. Catat backbone, checkpoint, konfigurasi, dan seluruh panggilan decoder yang benar-benar terjadi. Pipeline akan menghitung metrik dan bootstrap dari prediksi yang diberikan.
+
+### Hasil eksperimen penguatan (CPU FP32)
+
+| Dataset dan model | Objek / citra | mIoU `1pt` | mIoU `bestmask_2pt` | mIoU `diff_region_2pt` |
+|---|---:|---:|---:|---:|
+| COCO, Hiera Small | 300 / 126 | 0,6319 | 0,6360 | 0,6445 |
+| LVIS v1 val, Hiera Tiny | 150 / 65 | 0,6628 | 0,6620 | 0,6569 |
+
+Untuk COCO Hiera Small, selisih mIoU berpasangan metode usulan terhadap baseline adalah +0,0126 (95% CI [0,0007, 0,0267]) dan terhadap ablasi +0,0084 (95% CI [−0,0024, 0,0191]). Pada subset LVIS, selisih terhadap baseline adalah −0,0059 (95% CI [−0,0239, 0,0061]). Lihat CSV bootstrap untuk interval lengkap.
+
+Kurva COCO Hiera Tiny mengukur enam konfigurasi. Anggaran yang teramati adalah 1,0200–2,0000 panggilan per objek untuk `bestmask_2pt` dan 1,0033–1,7067 untuk `diff_region_2pt`. Bandingkan kedua seri pada rentang anggaran yang teramati bersama. Hasil dan metadata tersedia di folder `results/stage3_budget_test`, `results/stage3_test_sam2_small`, dan `results/stage3_dataset2`. Metadata mencatat commit dasar `7590735` karena eksperimen dijalankan pada salinan kerja sebelum perubahan kode dikomit. Gunakan jumlah panggilan, mIoU, dan bootstrap dari run CPU ini. Angka latensi T4 memerlukan pengukuran ulang di Colab. CSV kurva saat ini berisi baseline dan dua metode SAM 2. Seri BALD-SAM menunggu prediksi dari implementasi Sulthon.
+
+### 3. Regenerasi Split COCO Secara Lokal (Opsional)
 
 File split sudah tersedia di `configs/`. Jika ingin membangkitkan ulang dari `instances_val2017.json`:
 

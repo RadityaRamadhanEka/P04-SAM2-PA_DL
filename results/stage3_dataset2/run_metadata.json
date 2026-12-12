@@ -1,0 +1,37 @@
+{
+  "stage": "dataset2",
+  "n_objects": 150,
+  "n_images": 65,
+  "active_modes": [
+    "1pt",
+    "bestmask_2pt",
+    "diff_region_2pt"
+  ],
+  "policy_params": {
+    "iou_threshold": 0.6,
+    "score_diff_threshold": 0.25,
+    "max_score_m1": null,
+    "min_diff_score": 0.4,
+    "max_diff_score_gap": 0.25,
+    "min_diff_area": 25,
+    "min_iou_with_m1": 0.75,
+    "min_score_gain": 0.02
+  },
+  "ablation_same_trigger": true,
+  "ablation_m1_guard": false,
+  "dataset": "LVIS v1 val",
+  "sample_file": "samples_lvis_subset.json",
+  "is_full_split": true,
+  "budget_thresholds": null,
+  "model_size": "tiny",
+  "erosion_kernel_size": 3,
+  "n_boot": 2000,
+  "seed": 42,
+  "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "project_commit": "2974f567e93229b02aa5c9ae2c9738e80aaf694c",
+  "samples_sha256": "282e1529fa06e209e13c5249ca181f003afa4d49fd4a857131f202e0731d8be0",
+  "config": "configs/sam2/sam2_hiera_t.yaml",
+  "checkpoint": "sam2_hiera_tiny.pt",
+  "device_name": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "precision": "FP32 (autocast and TF32 disabled)"
+}

@@ -1,0 +1,1502 @@
+[
+  {
+    "ann_id": 136846,
+    "image_id": 279212,
+    "category_id": 19,
+    "category_name": "armchair",
+    "file_name": "000000279212.jpg",
+    "area": 172114,
+    "p1_x": 289,
+    "p1_y": 106
+  },
+  {
+    "ann_id": 3723,
+    "image_id": 294831,
+    "category_id": 631,
+    "category_name": "laptop_computer",
+    "file_name": "000000294831.jpg",
+    "area": 9252,
+    "p1_x": 535,
+    "p1_y": 67
+  },
+  {
+    "ann_id": 3726,
+    "image_id": 294831,
+    "category_id": 1050,
+    "category_name": "table",
+    "file_name": "000000294831.jpg",
+    "area": 9804,
+    "p1_x": 419,
+    "p1_y": 69
+  },
+  {
+    "ann_id": 3728,
+    "image_id": 294831,
+    "category_id": 296,
+    "category_name": "computer_keyboard",
+    "file_name": "000000294831.jpg",
+    "area": 1075,
+    "p1_x": 533,
+    "p1_y": 95
+  },
+  {
+    "ann_id": 81986,
+    "image_id": 7787,
+    "category_id": 708,
+    "category_name": "mug",
+    "file_name": "000000007787.jpg",
+    "area": 10860,
+    "p1_x": 105,
+    "p1_y": 110
+  },
+  {
+    "ann_id": 81987,
+    "image_id": 7787,
+    "category_id": 816,
+    "category_name": "pizza",
+    "file_name": "000000007787.jpg",
+    "area": 9771,
+    "p1_x": 534,
+    "p1_y": 80
+  },
+  {
+    "ann_id": 81988,
+    "image_id": 7787,
+    "category_id": 816,
+    "category_name": "pizza",
+    "file_name": "000000007787.jpg",
+    "area": 63857,
+    "p1_x": 116,
+    "p1_y": 242
+  },
+  {
+    "ann_id": 32372,
+    "image_id": 440171,
+    "category_id": 422,
+    "category_name": "elephant",
+    "file_name": "000000440171.jpg",
+    "area": 106762,
+    "p1_x": 108,
+    "p1_y": 302
+  },
+  {
+    "ann_id": 32374,
+    "image_id": 440171,
+    "category_id": 947,
+    "category_name": "shirt",
+    "file_name": "000000440171.jpg",
+    "area": 4424,
+    "p1_x": 104,
+    "p1_y": 93
+  },
+  {
+    "ann_id": 30786,
+    "image_id": 85823,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000085823.jpg",
+    "area": 59588,
+    "p1_x": 436,
+    "p1_y": 83
+  },
+  {
+    "ann_id": 30787,
+    "image_id": 85823,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000085823.jpg",
+    "area": 29809,
+    "p1_x": 80,
+    "p1_y": 52
+  },
+  {
+    "ann_id": 30788,
+    "image_id": 85823,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000085823.jpg",
+    "area": 44868,
+    "p1_x": 249,
+    "p1_y": 73
+  },
+  {
+    "ann_id": 79881,
+    "image_id": 555361,
+    "category_id": 716,
+    "category_name": "necktie",
+    "file_name": "000000555361.jpg",
+    "area": 2871,
+    "p1_x": 377,
+    "p1_y": 613
+  },
+  {
+    "ann_id": 79882,
+    "image_id": 555361,
+    "category_id": 1023,
+    "category_name": "strap",
+    "file_name": "000000555361.jpg",
+    "area": 10285,
+    "p1_x": 79,
+    "p1_y": 597
+  },
+  {
+    "ann_id": 79883,
+    "image_id": 555361,
+    "category_id": 23,
+    "category_name": "trash_can",
+    "file_name": "000000555361.jpg",
+    "area": 1507,
+    "p1_x": 70,
+    "p1_y": 379
+  },
+  {
+    "ann_id": 156499,
+    "image_id": 18309,
+    "category_id": 800,
+    "category_name": "pickup_truck",
+    "file_name": "000000018309.jpg",
+    "area": 40637,
+    "p1_x": 419,
+    "p1_y": 182
+  },
+  {
+    "ann_id": 21538,
+    "image_id": 209613,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000209613.jpg",
+    "area": 2797,
+    "p1_x": 148,
+    "p1_y": 303
+  },
+  {
+    "ann_id": 21540,
+    "image_id": 209613,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000209613.jpg",
+    "area": 4439,
+    "p1_x": 88,
+    "p1_y": 309
+  },
+  {
+    "ann_id": 21541,
+    "image_id": 209613,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000209613.jpg",
+    "area": 6016,
+    "p1_x": 195,
+    "p1_y": 300
+  },
+  {
+    "ann_id": 172221,
+    "image_id": 18809,
+    "category_id": 521,
+    "category_name": "guitar",
+    "file_name": "000000018809.jpg",
+    "area": 12929,
+    "p1_x": 37,
+    "p1_y": 235
+  },
+  {
+    "ann_id": 172222,
+    "image_id": 18809,
+    "category_id": 132,
+    "category_name": "boot",
+    "file_name": "000000018809.jpg",
+    "area": 1633,
+    "p1_x": 242,
+    "p1_y": 352
+  },
+  {
+    "ann_id": 172223,
+    "image_id": 18809,
+    "category_id": 132,
+    "category_name": "boot",
+    "file_name": "000000018809.jpg",
+    "area": 1979,
+    "p1_x": 102,
+    "p1_y": 352
+  },
+  {
+    "ann_id": 24561,
+    "image_id": 349302,
+    "category_id": 496,
+    "category_name": "giraffe",
+    "file_name": "000000349302.jpg",
+    "area": 13006,
+    "p1_x": 188,
+    "p1_y": 243
+  },
+  {
+    "ann_id": 24562,
+    "image_id": 349302,
+    "category_id": 496,
+    "category_name": "giraffe",
+    "file_name": "000000349302.jpg",
+    "area": 9569,
+    "p1_x": 325,
+    "p1_y": 258
+  },
+  {
+    "ann_id": 205350,
+    "image_id": 190135,
+    "category_id": 169,
+    "category_name": "bun",
+    "file_name": "000000190135.jpg",
+    "area": 1543,
+    "p1_x": 386,
+    "p1_y": 293
+  },
+  {
+    "ann_id": 205351,
+    "image_id": 190135,
+    "category_id": 169,
+    "category_name": "bun",
+    "file_name": "000000190135.jpg",
+    "area": 10217,
+    "p1_x": 382,
+    "p1_y": 217
+  },
+  {
+    "ann_id": 205352,
+    "image_id": 190135,
+    "category_id": 169,
+    "category_name": "bun",
+    "file_name": "000000190135.jpg",
+    "area": 10120,
+    "p1_x": 215,
+    "p1_y": 180
+  },
+  {
+    "ann_id": 176549,
+    "image_id": 81508,
+    "category_id": 879,
+    "category_name": "record_player",
+    "file_name": "000000081508.jpg",
+    "area": 1963,
+    "p1_x": 117,
+    "p1_y": 197
+  },
+  {
+    "ann_id": 176550,
+    "image_id": 81508,
+    "category_id": 421,
+    "category_name": "refrigerator",
+    "file_name": "000000081508.jpg",
+    "area": 90677,
+    "p1_x": 179,
+    "p1_y": 177
+  },
+  {
+    "ann_id": 176556,
+    "image_id": 81508,
+    "category_id": 659,
+    "category_name": "magnet",
+    "file_name": "000000081508.jpg",
+    "area": 1427,
+    "p1_x": 151,
+    "p1_y": 110
+  },
+  {
+    "ann_id": 68090,
+    "image_id": 503144,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000503144.jpg",
+    "area": 43877,
+    "p1_x": 491,
+    "p1_y": 259
+  },
+  {
+    "ann_id": 68091,
+    "image_id": 503144,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000503144.jpg",
+    "area": 42324,
+    "p1_x": 128,
+    "p1_y": 281
+  },
+  {
+    "ann_id": 122133,
+    "image_id": 25907,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000025907.jpg",
+    "area": 2142,
+    "p1_x": 463,
+    "p1_y": 25
+  },
+  {
+    "ann_id": 122134,
+    "image_id": 25907,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000025907.jpg",
+    "area": 9419,
+    "p1_x": 370,
+    "p1_y": 100
+  },
+  {
+    "ann_id": 122135,
+    "image_id": 25907,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000025907.jpg",
+    "area": 5239,
+    "p1_x": 448,
+    "p1_y": 116
+  },
+  {
+    "ann_id": 48623,
+    "image_id": 291861,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000291861.jpg",
+    "area": 99804,
+    "p1_x": 515,
+    "p1_y": 271
+  },
+  {
+    "ann_id": 14954,
+    "image_id": 260925,
+    "category_id": 225,
+    "category_name": "cat",
+    "file_name": "000000260925.jpg",
+    "area": 44895,
+    "p1_x": 421,
+    "p1_y": 323
+  },
+  {
+    "ann_id": 14955,
+    "image_id": 260925,
+    "category_id": 1186,
+    "category_name": "windshield_wiper",
+    "file_name": "000000260925.jpg",
+    "area": 3680,
+    "p1_x": 47,
+    "p1_y": 343
+  },
+  {
+    "ann_id": 14956,
+    "image_id": 260925,
+    "category_id": 1186,
+    "category_name": "windshield_wiper",
+    "file_name": "000000260925.jpg",
+    "area": 1309,
+    "p1_x": 575,
+    "p1_y": 308
+  },
+  {
+    "ann_id": 86805,
+    "image_id": 296192,
+    "category_id": 99,
+    "category_name": "bird",
+    "file_name": "000000296192.jpg",
+    "area": 47571,
+    "p1_x": 288,
+    "p1_y": 348
+  },
+  {
+    "ann_id": 140575,
+    "image_id": 129068,
+    "category_id": 110,
+    "category_name": "blanket",
+    "file_name": "000000129068.jpg",
+    "area": 48035,
+    "p1_x": 322,
+    "p1_y": 381
+  },
+  {
+    "ann_id": 140577,
+    "image_id": 129068,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000129068.jpg",
+    "area": 11880,
+    "p1_x": 209,
+    "p1_y": 16
+  },
+  {
+    "ann_id": 140578,
+    "image_id": 129068,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000129068.jpg",
+    "area": 2428,
+    "p1_x": 18,
+    "p1_y": 18
+  },
+  {
+    "ann_id": 45995,
+    "image_id": 17207,
+    "category_id": 703,
+    "category_name": "motorcycle",
+    "file_name": "000000017207.jpg",
+    "area": 1123,
+    "p1_x": 12,
+    "p1_y": 275
+  },
+  {
+    "ann_id": 45997,
+    "image_id": 17207,
+    "category_id": 642,
+    "category_name": "license_plate",
+    "file_name": "000000017207.jpg",
+    "area": 2047,
+    "p1_x": 283,
+    "p1_y": 251
+  },
+  {
+    "ann_id": 3913,
+    "image_id": 355677,
+    "category_id": 959,
+    "category_name": "signboard",
+    "file_name": "000000355677.jpg",
+    "area": 1858,
+    "p1_x": 535,
+    "p1_y": 289
+  },
+  {
+    "ann_id": 3914,
+    "image_id": 355677,
+    "category_id": 451,
+    "category_name": "flag",
+    "file_name": "000000355677.jpg",
+    "area": 1371,
+    "p1_x": 555,
+    "p1_y": 174
+  },
+  {
+    "ann_id": 201434,
+    "image_id": 308752,
+    "category_id": 34,
+    "category_name": "backpack",
+    "file_name": "000000308752.jpg",
+    "area": 2525,
+    "p1_x": 426,
+    "p1_y": 245
+  },
+  {
+    "ann_id": 201435,
+    "image_id": 308752,
+    "category_id": 653,
+    "category_name": "log",
+    "file_name": "000000308752.jpg",
+    "area": 29465,
+    "p1_x": 60,
+    "p1_y": 365
+  },
+  {
+    "ann_id": 201436,
+    "image_id": 308752,
+    "category_id": 653,
+    "category_name": "log",
+    "file_name": "000000308752.jpg",
+    "area": 3445,
+    "p1_x": 100,
+    "p1_y": 277
+  },
+  {
+    "ann_id": 171660,
+    "image_id": 108442,
+    "category_id": 1077,
+    "category_name": "television_set",
+    "file_name": "000000108442.jpg",
+    "area": 6743,
+    "p1_x": 616,
+    "p1_y": 340
+  },
+  {
+    "ann_id": 171661,
+    "image_id": 108442,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000108442.jpg",
+    "area": 69760,
+    "p1_x": 470,
+    "p1_y": 233
+  },
+  {
+    "ann_id": 84377,
+    "image_id": 253693,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000253693.jpg",
+    "area": 12443,
+    "p1_x": 362,
+    "p1_y": 303
+  },
+  {
+    "ann_id": 84378,
+    "image_id": 253693,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000253693.jpg",
+    "area": 5198,
+    "p1_x": 227,
+    "p1_y": 247
+  },
+  {
+    "ann_id": 84379,
+    "image_id": 253693,
+    "category_id": 1202,
+    "category_name": "zebra",
+    "file_name": "000000253693.jpg",
+    "area": 5864,
+    "p1_x": 434,
+    "p1_y": 249
+  },
+  {
+    "ann_id": 120604,
+    "image_id": 90173,
+    "category_id": 207,
+    "category_name": "car_(automobile)",
+    "file_name": "000000090173.jpg",
+    "area": 4814,
+    "p1_x": 352,
+    "p1_y": 109
+  },
+  {
+    "ann_id": 120605,
+    "image_id": 90173,
+    "category_id": 207,
+    "category_name": "car_(automobile)",
+    "file_name": "000000090173.jpg",
+    "area": 2696,
+    "p1_x": 183,
+    "p1_y": 110
+  },
+  {
+    "ann_id": 120606,
+    "image_id": 90173,
+    "category_id": 207,
+    "category_name": "car_(automobile)",
+    "file_name": "000000090173.jpg",
+    "area": 2019,
+    "p1_x": 69,
+    "p1_y": 113
+  },
+  {
+    "ann_id": 214281,
+    "image_id": 134907,
+    "category_id": 631,
+    "category_name": "laptop_computer",
+    "file_name": "000000134907.jpg",
+    "area": 9193,
+    "p1_x": 522,
+    "p1_y": 284
+  },
+  {
+    "ann_id": 214282,
+    "image_id": 134907,
+    "category_id": 127,
+    "category_name": "book",
+    "file_name": "000000134907.jpg",
+    "area": 27347,
+    "p1_x": 235,
+    "p1_y": 237
+  },
+  {
+    "ann_id": 214283,
+    "image_id": 134907,
+    "category_id": 982,
+    "category_name": "sofa",
+    "file_name": "000000134907.jpg",
+    "area": 76335,
+    "p1_x": 127,
+    "p1_y": 413
+  },
+  {
+    "ann_id": 62793,
+    "image_id": 461620,
+    "category_id": 827,
+    "category_name": "pole",
+    "file_name": "000000461620.jpg",
+    "area": 1167,
+    "p1_x": 295,
+    "p1_y": 317
+  },
+  {
+    "ann_id": 62794,
+    "image_id": 461620,
+    "category_id": 827,
+    "category_name": "pole",
+    "file_name": "000000461620.jpg",
+    "area": 1082,
+    "p1_x": 457,
+    "p1_y": 137
+  },
+  {
+    "ann_id": 62797,
+    "image_id": 461620,
+    "category_id": 143,
+    "category_name": "box",
+    "file_name": "000000461620.jpg",
+    "area": 3153,
+    "p1_x": 391,
+    "p1_y": 237
+  },
+  {
+    "ann_id": 4083,
+    "image_id": 51610,
+    "category_id": 631,
+    "category_name": "laptop_computer",
+    "file_name": "000000051610.jpg",
+    "area": 20801,
+    "p1_x": 126,
+    "p1_y": 357
+  },
+  {
+    "ann_id": 4084,
+    "image_id": 51610,
+    "category_id": 77,
+    "category_name": "bed",
+    "file_name": "000000051610.jpg",
+    "area": 37209,
+    "p1_x": 50,
+    "p1_y": 386
+  },
+  {
+    "ann_id": 149971,
+    "image_id": 247006,
+    "category_id": 793,
+    "category_name": "person",
+    "file_name": "000000247006.jpg",
+    "area": 22918,
+    "p1_x": 202,
+    "p1_y": 90
+  },
+  {
+    "ann_id": 149973,
+    "image_id": 247006,
+    "category_id": 793,
+    "category_name": "person",
+    "file_name": "000000247006.jpg",
+    "area": 1964,
+    "p1_x": 77,
+    "p1_y": 145
+  },
+  {
+    "ann_id": 149976,
+    "image_id": 247006,
+    "category_id": 962,
+    "category_name": "skateboard",
+    "file_name": "000000247006.jpg",
+    "area": 3047,
+    "p1_x": 223,
+    "p1_y": 303
+  },
+  {
+    "ann_id": 197217,
+    "image_id": 113252,
+    "category_id": 880,
+    "category_name": "reflector",
+    "file_name": "000000113252.jpg",
+    "area": 2393,
+    "p1_x": 332,
+    "p1_y": 166
+  },
+  {
+    "ann_id": 197218,
+    "image_id": 113252,
+    "category_id": 880,
+    "category_name": "reflector",
+    "file_name": "000000113252.jpg",
+    "area": 1174,
+    "p1_x": 553,
+    "p1_y": 229
+  },
+  {
+    "ann_id": 197228,
+    "image_id": 113252,
+    "category_id": 451,
+    "category_name": "flag",
+    "file_name": "000000113252.jpg",
+    "area": 12496,
+    "p1_x": 127,
+    "p1_y": 18
+  },
+  {
+    "ann_id": 205363,
+    "image_id": 332684,
+    "category_id": 1115,
+    "category_name": "train_(railroad_vehicle)",
+    "file_name": "000000332684.jpg",
+    "area": 178624,
+    "p1_x": 425,
+    "p1_y": 220
+  },
+  {
+    "ann_id": 203457,
+    "image_id": 441774,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000441774.jpg",
+    "area": 148287,
+    "p1_x": 210,
+    "p1_y": 234
+  },
+  {
+    "ann_id": 203458,
+    "image_id": 441774,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000441774.jpg",
+    "area": 54905,
+    "p1_x": 495,
+    "p1_y": 176
+  },
+  {
+    "ann_id": 203459,
+    "image_id": 441774,
+    "category_id": 80,
+    "category_name": "cow",
+    "file_name": "000000441774.jpg",
+    "area": 149394,
+    "p1_x": 192,
+    "p1_y": 241
+  },
+  {
+    "ann_id": 138587,
+    "image_id": 359189,
+    "category_id": 496,
+    "category_name": "giraffe",
+    "file_name": "000000359189.jpg",
+    "area": 14024,
+    "p1_x": 459,
+    "p1_y": 243
+  },
+  {
+    "ann_id": 138588,
+    "image_id": 359189,
+    "category_id": 496,
+    "category_name": "giraffe",
+    "file_name": "000000359189.jpg",
+    "area": 2235,
+    "p1_x": 281,
+    "p1_y": 141
+  },
+  {
+    "ann_id": 138589,
+    "image_id": 359189,
+    "category_id": 496,
+    "category_name": "giraffe",
+    "file_name": "000000359189.jpg",
+    "area": 11783,
+    "p1_x": 356,
+    "p1_y": 255
+  },
+  {
+    "ann_id": 210686,
+    "image_id": 268051,
+    "category_id": 330,
+    "category_name": "crossbar",
+    "file_name": "000000268051.jpg",
+    "area": 1982,
+    "p1_x": 426,
+    "p1_y": 389
+  },
+  {
+    "ann_id": 210688,
+    "image_id": 268051,
+    "category_id": 330,
+    "category_name": "crossbar",
+    "file_name": "000000268051.jpg",
+    "area": 1462,
+    "p1_x": 463,
+    "p1_y": 328
+  },
+  {
+    "ann_id": 210690,
+    "image_id": 268051,
+    "category_id": 1011,
+    "category_name": "steering_wheel",
+    "file_name": "000000268051.jpg",
+    "area": 1074,
+    "p1_x": 58,
+    "p1_y": 95
+  },
+  {
+    "ann_id": 62037,
+    "image_id": 307842,
+    "category_id": 1037,
+    "category_name": "surfboard",
+    "file_name": "000000307842.jpg",
+    "area": 7749,
+    "p1_x": 109,
+    "p1_y": 253
+  },
+  {
+    "ann_id": 62038,
+    "image_id": 307842,
+    "category_id": 1037,
+    "category_name": "surfboard",
+    "file_name": "000000307842.jpg",
+    "area": 1422,
+    "p1_x": 205,
+    "p1_y": 200
+  },
+  {
+    "ann_id": 62039,
+    "image_id": 307842,
+    "category_id": 1037,
+    "category_name": "surfboard",
+    "file_name": "000000307842.jpg",
+    "area": 1791,
+    "p1_x": 393,
+    "p1_y": 215
+  },
+  {
+    "ann_id": 228812,
+    "image_id": 386298,
+    "category_id": 378,
+    "category_name": "dog",
+    "file_name": "000000386298.jpg",
+    "area": 16541,
+    "p1_x": 455,
+    "p1_y": 160
+  },
+  {
+    "ann_id": 228813,
+    "image_id": 386298,
+    "category_id": 653,
+    "category_name": "log",
+    "file_name": "000000386298.jpg",
+    "area": 2854,
+    "p1_x": 475,
+    "p1_y": 50
+  },
+  {
+    "ann_id": 15936,
+    "image_id": 479099,
+    "category_id": 90,
+    "category_name": "bench",
+    "file_name": "000000479099.jpg",
+    "area": 1724,
+    "p1_x": 425,
+    "p1_y": 184
+  },
+  {
+    "ann_id": 193918,
+    "image_id": 450105,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000450105.jpg",
+    "area": 34298,
+    "p1_x": 425,
+    "p1_y": 271
+  },
+  {
+    "ann_id": 193921,
+    "image_id": 450105,
+    "category_id": 35,
+    "category_name": "handbag",
+    "file_name": "000000450105.jpg",
+    "area": 1540,
+    "p1_x": 71,
+    "p1_y": 382
+  },
+  {
+    "ann_id": 7175,
+    "image_id": 198960,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000198960.jpg",
+    "area": 8066,
+    "p1_x": 515,
+    "p1_y": 256
+  },
+  {
+    "ann_id": 7176,
+    "image_id": 198960,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000198960.jpg",
+    "area": 16798,
+    "p1_x": 367,
+    "p1_y": 261
+  },
+  {
+    "ann_id": 7177,
+    "image_id": 198960,
+    "category_id": 943,
+    "category_name": "sheep",
+    "file_name": "000000198960.jpg",
+    "area": 20255,
+    "p1_x": 162,
+    "p1_y": 258
+  },
+  {
+    "ann_id": 116761,
+    "image_id": 561529,
+    "category_id": 544,
+    "category_name": "hat",
+    "file_name": "000000561529.jpg",
+    "area": 1718,
+    "p1_x": 80,
+    "p1_y": 177
+  },
+  {
+    "ann_id": 116762,
+    "image_id": 561529,
+    "category_id": 544,
+    "category_name": "hat",
+    "file_name": "000000561529.jpg",
+    "area": 4488,
+    "p1_x": 31,
+    "p1_y": 443
+  },
+  {
+    "ann_id": 116763,
+    "image_id": 561529,
+    "category_id": 544,
+    "category_name": "hat",
+    "file_name": "000000561529.jpg",
+    "area": 12046,
+    "p1_x": 203,
+    "p1_y": 327
+  },
+  {
+    "ann_id": 49787,
+    "image_id": 211674,
+    "category_id": 173,
+    "category_name": "bus_(vehicle)",
+    "file_name": "000000211674.jpg",
+    "area": 94119,
+    "p1_x": 375,
+    "p1_y": 233
+  },
+  {
+    "ann_id": 49790,
+    "image_id": 211674,
+    "category_id": 959,
+    "category_name": "signboard",
+    "file_name": "000000211674.jpg",
+    "area": 5219,
+    "p1_x": 281,
+    "p1_y": 168
+  },
+  {
+    "ann_id": 49791,
+    "image_id": 211674,
+    "category_id": 959,
+    "category_name": "signboard",
+    "file_name": "000000211674.jpg",
+    "area": 1320,
+    "p1_x": 231,
+    "p1_y": 287
+  },
+  {
+    "ann_id": 85155,
+    "image_id": 492990,
+    "category_id": 1042,
+    "category_name": "sweater",
+    "file_name": "000000492990.jpg",
+    "area": 9011,
+    "p1_x": 318,
+    "p1_y": 203
+  },
+  {
+    "ann_id": 85156,
+    "image_id": 492990,
+    "category_id": 1042,
+    "category_name": "sweater",
+    "file_name": "000000492990.jpg",
+    "area": 6470,
+    "p1_x": 88,
+    "p1_y": 425
+  },
+  {
+    "ann_id": 85158,
+    "image_id": 492990,
+    "category_id": 698,
+    "category_name": "monitor_(computer_equipment) computer_monitor",
+    "file_name": "000000492990.jpg",
+    "area": 1150,
+    "p1_x": 358,
+    "p1_y": 176
+  },
+  {
+    "ann_id": 55980,
+    "image_id": 493174,
+    "category_id": 1064,
+    "category_name": "tarp",
+    "file_name": "000000493174.jpg",
+    "area": 10299,
+    "p1_x": 241,
+    "p1_y": 391
+  },
+  {
+    "ann_id": 55981,
+    "image_id": 493174,
+    "category_id": 1064,
+    "category_name": "tarp",
+    "file_name": "000000493174.jpg",
+    "area": 6021,
+    "p1_x": 564,
+    "p1_y": 185
+  },
+  {
+    "ann_id": 138775,
+    "image_id": 512722,
+    "category_id": 387,
+    "category_name": "doughnut",
+    "file_name": "000000512722.jpg",
+    "area": 13373,
+    "p1_x": 283,
+    "p1_y": 130
+  },
+  {
+    "ann_id": 138776,
+    "image_id": 512722,
+    "category_id": 1093,
+    "category_name": "tissue_paper",
+    "file_name": "000000512722.jpg",
+    "area": 9133,
+    "p1_x": 330,
+    "p1_y": 190
+  },
+  {
+    "ann_id": 119705,
+    "image_id": 230315,
+    "category_id": 976,
+    "category_name": "snowboard",
+    "file_name": "000000230315.jpg",
+    "area": 3384,
+    "p1_x": 291,
+    "p1_y": 167
+  },
+  {
+    "ann_id": 212756,
+    "image_id": 565938,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000565938.jpg",
+    "area": 15611,
+    "p1_x": 350,
+    "p1_y": 290
+  },
+  {
+    "ann_id": 142567,
+    "image_id": 544516,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000544516.jpg",
+    "area": 8749,
+    "p1_x": 493,
+    "p1_y": 290
+  },
+  {
+    "ann_id": 142568,
+    "image_id": 544516,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000544516.jpg",
+    "area": 15709,
+    "p1_x": 489,
+    "p1_y": 159
+  },
+  {
+    "ann_id": 142569,
+    "image_id": 544516,
+    "category_id": 569,
+    "category_name": "horse",
+    "file_name": "000000544516.jpg",
+    "area": 28430,
+    "p1_x": 294,
+    "p1_y": 214
+  },
+  {
+    "ann_id": 217454,
+    "image_id": 533250,
+    "category_id": 271,
+    "category_name": "clock",
+    "file_name": "000000533250.jpg",
+    "area": 6976,
+    "p1_x": 287,
+    "p1_y": 45
+  },
+  {
+    "ann_id": 217455,
+    "image_id": 533250,
+    "category_id": 272,
+    "category_name": "clock_tower",
+    "file_name": "000000533250.jpg",
+    "area": 53941,
+    "p1_x": 309,
+    "p1_y": 113
+  },
+  {
+    "ann_id": 19757,
+    "image_id": 476119,
+    "category_id": 793,
+    "category_name": "person",
+    "file_name": "000000476119.jpg",
+    "area": 32503,
+    "p1_x": 214,
+    "p1_y": 116
+  },
+  {
+    "ann_id": 133372,
+    "image_id": 82650,
+    "category_id": 1115,
+    "category_name": "train_(railroad_vehicle)",
+    "file_name": "000000082650.jpg",
+    "area": 10254,
+    "p1_x": 277,
+    "p1_y": 305
+  },
+  {
+    "ann_id": 18742,
+    "image_id": 369675,
+    "category_id": 29,
+    "category_name": "awning",
+    "file_name": "000000369675.jpg",
+    "area": 46319,
+    "p1_x": 53,
+    "p1_y": 53
+  },
+  {
+    "ann_id": 40451,
+    "image_id": 365521,
+    "category_id": 962,
+    "category_name": "skateboard",
+    "file_name": "000000365521.jpg",
+    "area": 1205,
+    "p1_x": 294,
+    "p1_y": 253
+  },
+  {
+    "ann_id": 168842,
+    "image_id": 504158,
+    "category_id": 110,
+    "category_name": "blanket",
+    "file_name": "000000504158.jpg",
+    "area": 65889,
+    "p1_x": 114,
+    "p1_y": 462
+  },
+  {
+    "ann_id": 168843,
+    "image_id": 504158,
+    "category_id": 378,
+    "category_name": "dog",
+    "file_name": "000000504158.jpg",
+    "area": 211765,
+    "p1_x": 435,
+    "p1_y": 316
+  },
+  {
+    "ann_id": 32510,
+    "image_id": 389804,
+    "category_id": 1098,
+    "category_name": "toilet_tissue",
+    "file_name": "000000389804.jpg",
+    "area": 1392,
+    "p1_x": 59,
+    "p1_y": 251
+  },
+  {
+    "ann_id": 32512,
+    "image_id": 389804,
+    "category_id": 961,
+    "category_name": "sink",
+    "file_name": "000000389804.jpg",
+    "area": 13777,
+    "p1_x": 591,
+    "p1_y": 288
+  },
+  {
+    "ann_id": 32513,
+    "image_id": 389804,
+    "category_id": 1097,
+    "category_name": "toilet",
+    "file_name": "000000389804.jpg",
+    "area": 19369,
+    "p1_x": 219,
+    "p1_y": 221
+  },
+  {
+    "ann_id": 57679,
+    "image_id": 345782,
+    "category_id": 626,
+    "category_name": "lamp",
+    "file_name": "000000345782.jpg",
+    "area": 1486,
+    "p1_x": 323,
+    "p1_y": 98
+  },
+  {
+    "ann_id": 57680,
+    "image_id": 345782,
+    "category_id": 480,
+    "category_name": "futon",
+    "file_name": "000000345782.jpg",
+    "area": 21986,
+    "p1_x": 248,
+    "p1_y": 209
+  },
+  {
+    "ann_id": 57699,
+    "image_id": 345782,
+    "category_id": 592,
+    "category_name": "jean",
+    "file_name": "000000345782.jpg",
+    "area": 16564,
+    "p1_x": 135,
+    "p1_y": 246
+  },
+  {
+    "ann_id": 236491,
+    "image_id": 173153,
+    "category_id": 1133,
+    "category_name": "umbrella",
+    "file_name": "000000173153.jpg",
+    "area": 7740,
+    "p1_x": 335,
+    "p1_y": 333
+  },
+  {
+    "ann_id": 152504,
+    "image_id": 5608,
+    "category_id": 1122,
+    "category_name": "trousers",
+    "file_name": "000000005608.jpg",
+    "area": 2713,
+    "p1_x": 500,
+    "p1_y": 365
+  },
+  {
+    "ann_id": 152505,
+    "image_id": 5608,
+    "category_id": 1122,
+    "category_name": "trousers",
+    "file_name": "000000005608.jpg",
+    "area": 2909,
+    "p1_x": 101,
+    "p1_y": 391
+  },
+  {
+    "ann_id": 152506,
+    "image_id": 5608,
+    "category_id": 1122,
+    "category_name": "trousers",
+    "file_name": "000000005608.jpg",
+    "area": 19461,
+    "p1_x": 323,
+    "p1_y": 228
+  },
+  {
+    "ann_id": 131338,
+    "image_id": 413232,
+    "category_id": 189,
+    "category_name": "camera",
+    "file_name": "000000413232.jpg",
+    "area": 1186,
+    "p1_x": 247,
+    "p1_y": 237
+  },
+  {
+    "ann_id": 223083,
+    "image_id": 240331,
+    "category_id": 1043,
+    "category_name": "sweatshirt",
+    "file_name": "000000240331.jpg",
+    "area": 19208,
+    "p1_x": 561,
+    "p1_y": 252
+  },
+  {
+    "ann_id": 223084,
+    "image_id": 240331,
+    "category_id": 1043,
+    "category_name": "sweatshirt",
+    "file_name": "000000240331.jpg",
+    "area": 44927,
+    "p1_x": 459,
+    "p1_y": 187
+  },
+  {
+    "ann_id": 223085,
+    "image_id": 240331,
+    "category_id": 1043,
+    "category_name": "sweatshirt",
+    "file_name": "000000240331.jpg",
+    "area": 7174,
+    "p1_x": 323,
+    "p1_y": 239
+  },
+  {
+    "ann_id": 108067,
+    "image_id": 245932,
+    "category_id": 299,
+    "category_name": "control",
+    "file_name": "000000245932.jpg",
+    "area": 56594,
+    "p1_x": 253,
+    "p1_y": 280
+  },
+  {
+    "ann_id": 108068,
+    "image_id": 245932,
+    "category_id": 1077,
+    "category_name": "television_set",
+    "file_name": "000000245932.jpg",
+    "area": 52785,
+    "p1_x": 336,
+    "p1_y": 102
+  },
+  {
+    "ann_id": 139577,
+    "image_id": 397668,
+    "category_id": 1112,
+    "category_name": "traffic_light",
+    "file_name": "000000397668.jpg",
+    "area": 16840,
+    "p1_x": 243,
+    "p1_y": 235
+  },
+  {
+    "ann_id": 139578,
+    "image_id": 397668,
+    "category_id": 1112,
+    "category_name": "traffic_light",
+    "file_name": "000000397668.jpg",
+    "area": 6355,
+    "p1_x": 316,
+    "p1_y": 243
+  },
+  {
+    "ann_id": 84915,
+    "image_id": 549954,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000549954.jpg",
+    "area": 6193,
+    "p1_x": 435,
+    "p1_y": 273
+  },
+  {
+    "ann_id": 84916,
+    "image_id": 549954,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000549954.jpg",
+    "area": 3405,
+    "p1_x": 422,
+    "p1_y": 82
+  },
+  {
+    "ann_id": 84917,
+    "image_id": 549954,
+    "category_id": 181,
+    "category_name": "cabinet",
+    "file_name": "000000549954.jpg",
+    "area": 4027,
+    "p1_x": 470,
+    "p1_y": 78
+  },
+  {
+    "ann_id": 160520,
+    "image_id": 321594,
+    "category_id": 392,
+    "category_name": "dress",
+    "file_name": "000000321594.jpg",
+    "area": 10770,
+    "p1_x": 546,
+    "p1_y": 339
+  },
+  {
+    "ann_id": 160523,
+    "image_id": 321594,
+    "category_id": 392,
+    "category_name": "dress",
+    "file_name": "000000321594.jpg",
+    "area": 5430,
+    "p1_x": 333,
+    "p1_y": 412
+  },
+  {
+    "ann_id": 160525,
+    "image_id": 321594,
+    "category_id": 392,
+    "category_name": "dress",
+    "file_name": "000000321594.jpg",
+    "area": 4626,
+    "p1_x": 407,
+    "p1_y": 196
+  },
+  {
+    "ann_id": 3092,
+    "image_id": 227511,
+    "category_id": 827,
+    "category_name": "pole",
+    "file_name": "000000227511.jpg",
+    "area": 1077,
+    "p1_x": 377,
+    "p1_y": 189
+  },
+  {
+    "ann_id": 3095,
+    "image_id": 227511,
+    "category_id": 827,
+    "category_name": "pole",
+    "file_name": "000000227511.jpg",
+    "area": 4198,
+    "p1_x": 440,
+    "p1_y": 341
+  },
+  {
+    "ann_id": 3100,
+    "image_id": 227511,
+    "category_id": 627,
+    "category_name": "lamppost",
+    "file_name": "000000227511.jpg",
+    "area": 4092,
+    "p1_x": 439,
+    "p1_y": 338
+  },
+  {
+    "ann_id": 63639,
+    "image_id": 395364,
+    "category_id": 370,
+    "category_name": "dish_antenna",
+    "file_name": "000000395364.jpg",
+    "area": 1102,
+    "p1_x": 9,
+    "p1_y": 147
+  },
+  {
+    "ann_id": 63640,
+    "image_id": 395364,
+    "category_id": 370,
+    "category_name": "dish_antenna",
+    "file_name": "000000395364.jpg",
+    "area": 1625,
+    "p1_x": 320,
+    "p1_y": 161
+  },
+  {
+    "ann_id": 63642,
+    "image_id": 395364,
+    "category_id": 370,
+    "category_name": "dish_antenna",
+    "file_name": "000000395364.jpg",
+    "area": 1457,
+    "p1_x": 481,
+    "p1_y": 163
+  },
+  {
+    "ann_id": 31919,
+    "image_id": 244379,
+    "category_id": 1112,
+    "category_name": "traffic_light",
+    "file_name": "000000244379.jpg",
+    "area": 1452,
+    "p1_x": 219,
+    "p1_y": 65
+  }
+]
