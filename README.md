@@ -58,7 +58,23 @@ Untuk setiap objek dengan satu titik awal `p1` (ditentukan secara deterministik 
    - `EROSION_KERNEL_SIZE = 3`
 4. Jalankan **Runtime → Run all**. Notebook akan mengunduh anotasi dan citra COCO `val2017`, checkpoint `sam2_hiera_tiny.pt`, dan menyimpan hasilnya ke `results/validation_<timestamp>/`.
 
-### 2. Regenerasi Split COCO Secara Lokal (Opsional)
+### 2. Eksperimen Penguatan Tahap 3
+
+Gunakan [notebook Tahap 3](notebooks/03_eval_coco_stage3.ipynb). Untuk menguji sebelum PR digabung, buka notebook dari branch `tahap3-gibran` dan set `REPO_REF = "tahap3-gibran"` di runtime Colab baru. Pilih T4 GPU dan jalankan `MAX_OBJECTS = 1` terlebih dahulu. Untuk hasil penuh, atur kembali `MAX_OBJECTS = None`. Run parsial memakai folder `smoke_…`.
+
+| Eksperimen | Pengaturan | Hasil yang dipakai |
+|---|---|---|
+| Kurva budget COCO | `RUN_STAGE = "budget_test"`, `MODEL_SIZE = "tiny"` | `budget_curve.csv`, `budget_bootstrap_by_image.csv`, metadata, dan log kandidat per objek |
+| Generalisasi ukuran SAM 2 | `RUN_STAGE = "test"`, `MODEL_SIZE = "small"` | `summary_test.csv`, `bootstrap_test_by_image.csv`, metadata, dan hasil per objek |
+| Generalisasi LVIS | `RUN_STAGE = "dataset2"`, `MODEL_SIZE = "tiny"` | `summary_dataset2.csv`, bootstrap, metadata, dan hasil per objek |
+
+Hiera Small memakai checkpoint SAM 2 `sam2_hiera_small.pt` dan config `configs/sam2/sam2_hiera_s.yaml`. Kebijakan beku dan pengaturan ablasi sama dengan uji utama Tiny. LVIS v1 val dipilih secara deterministik dengan seed 42, batas tiga instance per gambar, dan luas mask minimal 1.024 piksel. Subset mengeluarkan seluruh `image_id` dari validasi dan uji COCO tim. LVIS memakai gambar dari koleksi COCO, sehingga eksperimen ini menguji transfer ke anotasi dan subset gambar baru dalam koleksi yang sama.
+
+Kurva budget memakai enam konfigurasi pemicu yang tetap, dengan *evidence guard* wilayah perbedaan dan *guard* mempertahankan `M1` yang dikunci. Guard `M1` berlaku untuk kedua pembanding pada kurva. Notebook merekam satu prediksi kandidat per metode dan objek, lalu menghitung ulang metrik serta panggilan decoder untuk objek yang lolos tiap pemicu. Gunakan `budget_curve.csv` untuk grafik. Ringkasan generik `summary_budget_test.csv` merangkum cache prediksi kandidat. Anggaran yang dibandingkan adalah panggilan aktual per objek, sedangkan waktu replay adalah estimasi dari durasi komponen tercatat. Sweep bersifat deskriptif dan kebijakan resmi Tahap 3 tetap dibekukan.
+
+Untuk memasukkan hasil pembanding BALD-SAM, isi `BALD_RESULTS_CSV` dengan CSV dari implementasi Sulthon yang memiliki kolom `budget_id,image_id,ann_id,p1_x,p1_y,iou,auto_extra_points,decoder_calls`. Setiap `budget_id` harus mencakup objek dan titik awal yang sama. Catat backbone, checkpoint, konfigurasi, dan seluruh panggilan decoder yang benar-benar terjadi. Pipeline akan menghitung metrik dan bootstrap dari prediksi yang diberikan.
+
+### 3. Regenerasi Split COCO Secara Lokal (Opsional)
 
 File split sudah tersedia di `configs/`. Jika ingin membangkitkan ulang dari `instances_val2017.json`:
 
