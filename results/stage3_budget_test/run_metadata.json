@@ -49,14 +49,15 @@
     ]
   ],
   "model_size": "tiny",
+  "bald_results_sha256": null,
   "erosion_kernel_size": 3,
   "n_boot": 2000,
   "seed": 42,
   "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
-  "project_commit": "2974f567e93229b02aa5c9ae2c9738e80aaf694c",
-  "samples_sha256": "8db7e8f7e1f97bbcd4b50be3fd24ccde719c401db43abd290d6a03b47faa82a9",
+  "project_commit": "32b608390d610a75679a916b57f3dc795b8e66da",
+  "samples_sha256": "1fb5a6e3acd3c9117de24253f9c8d519f16513f4d2364ccb610d5adb6ac4a08b",
   "config": "configs/sam2/sam2_hiera_t.yaml",
   "checkpoint": "sam2_hiera_tiny.pt",
-  "device_name": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "device_name": "Tesla T4",
   "precision": "FP32 (autocast and TF32 disabled)"
 }
