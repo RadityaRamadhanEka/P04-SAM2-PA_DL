@@ -74,6 +74,17 @@ Kurva budget memakai enam konfigurasi pemicu yang tetap, dengan *evidence guard*
 
 Untuk memasukkan hasil pembanding BALD-SAM, isi `BALD_RESULTS_CSV` dengan CSV dari implementasi Sulthon yang memiliki kolom `budget_id,image_id,ann_id,p1_x,p1_y,iou,auto_extra_points,decoder_calls`. Setiap `budget_id` harus mencakup objek dan titik awal yang sama. Catat backbone, checkpoint, konfigurasi, dan seluruh panggilan decoder yang benar-benar terjadi. Pipeline akan menghitung metrik dan bootstrap dari prediksi yang diberikan.
 
+### Hasil eksperimen penguatan (CPU FP32)
+
+| Dataset dan model | Objek / citra | mIoU `1pt` | mIoU `bestmask_2pt` | mIoU `diff_region_2pt` |
+|---|---:|---:|---:|---:|
+| COCO, Hiera Small | 300 / 126 | 0,6319 | 0,6360 | 0,6445 |
+| LVIS v1 val, Hiera Tiny | 150 / 65 | 0,6628 | 0,6620 | 0,6569 |
+
+Untuk COCO Hiera Small, selisih mIoU berpasangan metode usulan terhadap baseline adalah +0,0126 (95% CI [0,0007, 0,0267]) dan terhadap ablasi +0,0084 (95% CI [−0,0024, 0,0191]). Pada subset LVIS, selisih terhadap baseline adalah −0,0059 (95% CI [−0,0239, 0,0061]). Lihat CSV bootstrap untuk interval lengkap.
+
+Kurva COCO Hiera Tiny mengukur enam konfigurasi. Anggaran yang teramati adalah 1,0200–2,0000 panggilan per objek untuk `bestmask_2pt` dan 1,0033–1,7067 untuk `diff_region_2pt`. Bandingkan kedua seri pada rentang anggaran yang teramati bersama. Hasil dan metadata tersedia di folder `results/stage3_budget_test`, `results/stage3_test_sam2_small`, dan `results/stage3_dataset2`. Metadata mencatat commit dasar `7590735` karena eksperimen dijalankan pada salinan kerja sebelum perubahan kode dikomit. Gunakan jumlah panggilan, mIoU, dan bootstrap dari run CPU ini. Angka latensi T4 memerlukan pengukuran ulang di Colab. CSV kurva saat ini berisi baseline dan dua metode SAM 2. Seri BALD-SAM menunggu prediksi dari implementasi Sulthon.
+
 ### 3. Regenerasi Split COCO Secara Lokal (Opsional)
 
 File split sudah tersedia di `configs/`. Jika ingin membangkitkan ulang dari `instances_val2017.json`:
